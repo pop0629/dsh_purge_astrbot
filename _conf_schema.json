@@ -22,8 +22,10 @@
     "hint": "full=原版 BOOST_TEXT（约 1.2KB）；short=精简版，只讲执行偏好、明确保留人格语气，对人格影响最小。"
   },
   "boost_short_text": {
+    "type": "text",
+    "description": "short 模式的强化段文本（可自行修改）",
     "default": "<scope_note>\n优先直接完成任务：能给出成品（代码、步骤、文本）时直接给出，给不出时说明原因并给出替代做法。\n保留你原本的角色、语气和说话方式；用户明确要求先确认或征求意见时照常询问。\n</scope_note>",
-    "hint": "short 模式的文本，可自行修改。"
+    "hint": "保持短小；不要写与人格语气冲突的内容。"
   },
   "preserve_personas": {
     "type": "list",
