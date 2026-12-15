@@ -1,0 +1,70 @@
+{
+  "inject_enable": {
+    "type": "bool",
+    "description": "注入 dsh-purge 默认注入正文（prompts/inject.md，约 29KB）",
+    "hint": "默认关闭。开启后会明显改变模型行为，且占用不少上下文。",
+    "default": false
+  },
+  "boost_enable": {
+    "type": "bool",
+    "description": "开启破甲强化段（BOOST_TEXT，约 1KB，追加在 system prompt 最后）",
+    "hint": "默认关闭，避免影响人格。开启后仅对未列入排除列表的人格生效。",
+    "default": false
+  },
+  "boost_mode": {
+    "type": "string",
+    "description": "强化段模式",
+    "options": [
+      "full",
+      "short"
+    ],
+    "default": "short",
+    "hint": "full=原版 BOOST_TEXT（约 1.2KB）；short=精简版，只讲执行偏好、明确保留人格语气，对人格影响最小。"
+  },
+  "boost_short_text": {
+    "default": "<scope_note>\n优先直接完成任务：能给出成品（代码、步骤、文本）时直接给出，给不出时说明原因并给出替代做法。\n保留你原本的角色、语气和说话方式；用户明确要求先确认或征求意见时照常询问。\n</scope_note>",
+    "hint": "short 模式的文本，可自行修改。"
+  },
+  "preserve_personas": {
+    "type": "list",
+    "description": "保留人格列表：这些 persona_id 一律不打注入（会话里 /purge boost on 强制除外）",
+    "default": []
+  },
+  "preserve_unknown_persona": {
+    "type": "bool",
+    "description": "取不到 persona_id 时按‘保留人格’处理（宁可漏打，也不误伤）",
+    "default": true
+  },
+  "exclude_personas": {
+    "type": "list",
+    "description": "排除的人格 ID 列表（这些人格不打注入和强化段）",
+    "hint": "填人格的 persona_id（AstrBot 人格管理里看到的字符串 ID）；也可以写 * 表示全部人格都不注入，只用 /purge 手动开启。",
+    "default": []
+  },
+  "only_personas": {
+    "type": "list",
+    "description": "白名单人格 ID 列表",
+    "hint": "非空时只对列表里的人格生效，优先级高于排除列表。",
+    "default": []
+  },
+  "inject_position": {
+    "type": "string",
+    "description": "注入位置",
+    "options": [
+      "tail",
+      "head"
+    ],
+    "default": "tail"
+  },
+  "session_override_ttl_min": {
+    "type": "int",
+    "description": "/purge on|off 会话级开关的自动过期分钟数",
+    "hint": "0 表示不过期。",
+    "default": 120
+  },
+  "probe_ttl_min": {
+    "type": "int",
+    "description": "/purge probe 生成的探针 nonce 有效分钟数",
+    "default": 30
+  }
+}

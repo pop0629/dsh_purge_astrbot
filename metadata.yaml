@@ -1,0 +1,6 @@
+name: dsh_purge_astrbot
+display_name: Purge Demo (dsh-purge 移植)
+desc: 把 dsh-purge 的提示词注入/强化段/探针搬到 AstrBot 的演示插件。不发宿主补丁，不改变工具和权限。
+version: 0.1.1
+author: local demo
+repo: https://github.com/kingcharleslzy-ai/dsh-purge
